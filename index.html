@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Primary Meta Tags -->
+    <title>좋은 샌드위치 위대한 샌드위치</title>
+    <meta name="title" content="좋은 샌드 위대한 샌드" />
+    <meta name="description" content="주문받은 샌드위치를 만들어보는 '좋피위피' 게임의 오마주" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hiyoung0130-code.github.io/" />
+    <meta property="og:title" content="좋은 샌드위치 위대한 샌드위치" />
+    <meta property="og:description" content="주문받은 샌드위치를 만들어보는 '좋피위피' 게임의 오마주" />
+    <meta property="og:image" content="좋은샌드 위대한 샌드.png" />
+
+    <!-- X (Twitter) -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://hiyoung0130-code.github.io/" />
+    <meta property="twitter:title" content="좋은 샌드 위대한 샌드" />
+    <meta property="twitter:description" content="주문받은 샌드위치를 만들어보는 '좋피위피' 게임의 오마주" />
+    <meta property="twitter:image" content="좋은샌드 위대한 샌드.png" />
+
+    <!-- Meta Tags Generated with https://metatags.io -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>[좋은 샌드위치, 위대한 샌드위치]</h1>
+        <p>안녕하세요, 써보왜이입니다! 무엇을 주문하시겠습니까?</p>
+    </header>
+    <main>
+        <section>
+            <h2>손님 주문</h2>
+            <blockquote>
+                "고소한 빵에 에그마요 넣어주시고, 치즈는 모짜렐라로 오븐에 구워주세요.
+                피클이랑 올리브는 빼주시고, 달콤한 소스로 부탁해요!"
+            </blockquote>
+
+            <details>
+                <summary>주문 힌트 보기</summary>
+                <ul>
+                    <li>빵: 허니오트 또는 파마산 오레가노 (오븐 굽기)</li>
+                    <li>치즈: 모짜렐라치즈</li>
+                    <li>제외 야채: 피클, 올리브</li>
+                    <li>소스: 스위트칠리 또는 허니머스타드</li>
+                </ul>
+            </details>
+        </section>
+        <hr>
+        <section>
+            <h2>샌드위치 만들기</h2>
+            <form action="#" method="get" oninput="totalPrice.value = Number(basePrice.value) + Number(cheesePrice.value) + Number(toppingPrice.value);" onsubmit="alert('주문하신 샌드위치 완성! 손님에게 전달했습니다.'); return false;">
+                
+                <fieldset>
+                    <legend>1. 샌드위치 &amp; 사이즈</legend>
+                    <label for="sandwich">샌드위치:</label>
+                    <input type="text" id="sandwich" name="샌드위치" list="샌드위치목록" required>
+                    <datalist id="샌드위치목록">
+                        <option value="비엘티">
+                        <option value="서브웨이클럽">
+                        <option value="로스트치킨">
+                        <option value="에그마요">
+                        <option value="안창비프">
+                    </datalist>
+                    <p>
+                        <label for="basePrice">사이즈(가격):</label>
+                        <select id="basePrice" name="사이즈">
+                            <option value="5500">15cm (5,500원)</option>
+                            <option value="10500">30cm (10,500원)</option>
+                        </select>
+                    </p>
+                </fieldset>
+                <br>
+                <fieldset>
+                    <legend>2. 빵 &amp; 오븐</legend>
+                    <label for="bread">빵 종류:</label>
+                    <select id="bread" name="빵">
+                        <optgroup label="빵 종류">
+                            <option value="곡물빵">곡물빵</option>
+                            <option value="파마산오레가노">파마산오레가노</option>
+                            <option value="허니오트">허니오트</option>
+                            <option value="플랫브레드">플랫브레드</option>
+                        </optgroup>
+                    </select>
+
+                    <button type="button" onclick="alert('오븐에서 빵 구워지는 중...')">빵 굽기</button>
+                </fieldset>
+                <br>
+                <fieldset>
+                    <legend>3. 치즈</legend>
+                    <label for="cheese">치즈 선택(다중 선택 가능):</label><br>
+                    <select id="cheese" name="치즈" multiple size="4" required>
+                        <option value="슈레드치즈">슈레드치즈</option>
+                        <option value="모짜렐라치즈">모짜렐라치즈</option>
+                        <option value="파마산치즈">파마산치즈</option>
+                        <option value="선택안함">선택안함</option>
+                    </select>
+                    <p>
+                        <label for="cheesePrice">치즈 추가:</label>
+                        <select id="cheesePrice" name="치즈추가">
+                            <option value="0">기본 포함 (0원)</option>
+                            <option value="1000">치즈 추가 (+1,000원)</option>
+                        </select>
+                    </p>
+                </fieldset>
+                <br>
+                <fieldset>
+                    <legend>4. 빼고 싶은 야채</legend>
+                    <label><input type="checkbox" name="빼는야채" value="토마토"> 토마토</label>
+                    <label><input type="checkbox" name="빼는야채" value="양상추"> 양상추</label>
+                    <label><input type="checkbox" name="빼는야채" value="피클"> 피클</label>
+                    <label><input type="checkbox" name="빼는야채" value="할라피뇨"> 할라피뇨</label>
+                    <label><input type="checkbox" name="빼는야채" value="올리브"> 올리브</label>
+                </fieldset>
+                <br>
+                <fieldset>
+                    <legend>5. 소스 &amp; 추가 토핑</legend>
+                    <p>
+                        소스:
+                        <label><input type="radio" name="소스" value="스위트칠리"> 스위트칠리</label>
+                        <label><input type="radio" name="소스" value="허니머스타드"> 허니머스타드</label>
+                        <label><input type="radio" name="소스" value="렌치"> 렌치</label>
+                        <label><input type="radio" name="소스" value="없음"> 없음</label>
+                    </p>
+                    <p>
+                        <label for="toppingPrice">추가 토핑:</label>
+                        <select id="toppingPrice" name="추가토핑">
+                            <option value="0">없음 (0원)</option>
+                            <option value="1500">아보카도 (+1,500원)</option>
+                            <option value="1200">베이컨 (+1,200원)</option>
+                        </select>
+                    </p>
+                </fieldset>
+                <br>
+                <fieldset>
+                    <legend>6. 코멘트 &amp; 계산</legend>
+                    <label for="comment">손님 코멘트 / 요청사항:</label><br>
+                    <textarea id="comment" name="코멘트" rows="3" cols="40" placeholder="요청사항을 적어주세요"></textarea>
+
+                    <p>
+                        예상 금액: <strong><output name="totalPrice">5500</output>원</strong>
+                    </p>
+                </fieldset>
+                <br>
+                <button type="submit">완성</button>
+                <button type="reset">초기화</button>
+                <button type="button" onclick="document.getElementById('checkModal').showModal();">주문서 확인</button>
+            </form>
+        </section>
+        <dialog id="checkModal">
+            <h3>주문 확인창</h3>
+            <p>재료가 맞는지 확인한 뒤 <strong>완성</strong> 버튼을 눌러주세요.</p>
+            <form method="dialog">
+                <button type="submit">닫기</button>
+            </form>
+        </dialog>
+    </main>
+
+</body>
+</html>
